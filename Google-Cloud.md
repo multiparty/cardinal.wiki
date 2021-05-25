@@ -1,5 +1,7 @@
 This is a guide to setting up a Cardinal cluster as an orchestrator on Google Cloud.
 
+These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes-engine/docs/tutorials/hello-app?hl=en_US#building_the_container_image) with some Cardinal-specific steps.
+
 1. Repo setup
     * Log into your Google Cloud account and navigate to your project. If you are the root account, you should not have any permissions issues for the remaining steps. If working with an IAM account, make sure the account has "Editor" permissions at least.
     * Open the shell in your project ("code" icon at the top right of the page).
@@ -31,7 +33,7 @@ This is a guide to setting up a Cardinal cluster as an orchestrator on Google Cl
     * Click "Create" under the "Clusters" tab, and choose the "Standard" option
     * Name your cluster in the "Name" field.
     * Select a zone from the drop-down. **The prefix should match the region you specified in your Dockerfile.**
-    * On the sidebar on the left side, navigate to Nodes Pools > default-pool > Security and click the "Allow full access to all Cloud APIs" option. This is so that your cluster can read what IP addresses are available to it and then create new Kubernetes resources as needed.
+    * On the sidebar on the left side, navigate to **Nodes Pools > default-pool > Security** and click the "Allow full access to all Cloud APIs" option. This is so that your cluster can read what IP addresses are available to it and then create new Kubernetes resources as needed.
     * Finish by clicking "Create" at the bottom of the page.
 
 4. Kubernetes - Deploying your Cardinal image(s)
