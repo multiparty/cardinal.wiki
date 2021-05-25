@@ -6,6 +6,7 @@ This is a guide to setting up a Cardinal cluster as an orchestrator on Google Cl
     * Clone this repo into your project workspace using the shell, and change directories into it.
 
         `git clone https://github.com/multiparty/cardinal.git`
+
         `cd cardinal`
 
 2. Docker
