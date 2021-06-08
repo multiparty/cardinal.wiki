@@ -31,3 +31,6 @@ This is a guide to setting up a Cardinal cluster as an orchestrator on Google Cl
     * Run `az aks get-credentials --resource-group {your_resource_group} --name {your_AKS_cluster}` to add the cluster configuration to your Kubernetes config file. This command should also switch your current context to your Azure cluster. Test that this worked by running `kubectl get pod` - you should not see anything as we haven't deployed anything to this cluster yet!
     * Make sure you are still in the top-level directory of the cardinal repo and run `kubectl apply -f cardinal-depl.yaml`. This will create a Deployment of cardinal and LoadBalancer Service with an external IP address that you can reach.
     * You can find the external IP address of the Service either in the terminal using `kubectl get service` or in the Azure console at Kubernetes services > {your cluster} > Services and ingresses (on sidebar). In the browser, if you navigate to that IP with the port 5000 and you see a page with just the word "homepage" on it, that means the cardinal server is up and running.
+
+
+You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
