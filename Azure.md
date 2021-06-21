@@ -9,7 +9,7 @@ This is a guide to setting up a Cardinal cluster as an orchestrator on Azure.
 
 2. Docker
 
-**NOTE:** For setup in Azure, you can keep the cardinal repo on your local machine. We will be building a Docker image for cardinal locally and pushing it to an image repository. This is different from setup in Google Cloud.
+    **NOTE:** For setup in Azure, you can keep the cardinal repo on your local machine. We will be building a Docker image for cardinal locally and pushing it to an image repository. This is different from setup in Google Cloud.
     * Install [Docker Desktop](https://docs.docker.com/desktop/) onto your machine and make sure it is running.
     * Make a Dockerhub account if you don't have one already.
     * Clone the repo onto your machine and change directories into it.
