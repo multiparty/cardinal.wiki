@@ -1,7 +1,7 @@
 This is a guide to setting up a Cardinal cluster as an orchestrator on Azure.
 
 1. Azure Kubernetes Service - Creating the cluster
-    * Login to your Azure account and navigate to your directory. If you are the root account, you will not need to worry about permissions for the remaining steps. Permissions are yet to be determined for IAM accounts.
+    * Login to your Azure account and navigate to your directory. If you are the root account, you will not need to worry about permissions for the remaining steps. For IAM accounts, please make sure you have the Contributor and User Access Administrator roles.
     * Create a resource group for your cluster under "Resource Groups".
     * Create a cluster under "Kubernetes Services" - the default settings will work.
     * Once the cluster has been created, navigate to the "Virtual Machine Scale Sets" page and you should see a virtual machine scale set has been created for your cluster. Follow the instructions [here](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/qs-configure-portal-windows-vmss#enable-system-assigned-managed-identity-on-an-existing-virtual-machine-scale-set) to give it a Managed Identity. This will grant the cluster nodes permission to access Azure services.
