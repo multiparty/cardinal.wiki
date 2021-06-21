@@ -1,4 +1,4 @@
-This is a guide to setting up a Cardinal cluster as an orchestrator on Google Cloud.
+This is a guide to setting up a Cardinal cluster as an orchestrator on Azure.
 
 1. Azure Kubernetes Service - Creating the cluster
     * Login to your Azure account and navigate to your directory. If you are the root account, you will not need to worry about permissions for the remaining steps. Permissions are yet to be determined for IAM accounts.
