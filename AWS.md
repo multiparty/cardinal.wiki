@@ -1,6 +1,41 @@
 This is a guide to setting up a Cardinal cluster as an orchestrator on AWS.
 
 1. Elastic Kubernetes service - creating a cluster
-    * 
-    * 
-    * 
+
+    * Make sure the file `~/.aws/credentials` on your machine contains the access key ID and secret access key for the correct AWS account.  If you are using the root account, you will not need to worry about permissions for the remaining steps. For IAM accounts, please see the following list of the minimum permissions that the account must be granted: https://github.com/weaveworks/eksctl/blob/main/userdocs/src/usage/minimum-iam-policies.md 
+    * Install `eksctl` on your machine: https://eksctl.io/introduction/#installation
+    * Create an EKS cluster via the terminal using the following command (this should also add the cluster configuration to your local Kubernetes config file and switch your context to the this cluster):
+
+    `eksctl create cluster --name {cluster_name} --version {Kubernetes version number} --region {region_code} --nodes {number_of_nodes}`
+    
+    **NOTE:** you can also specify the node type (i.e. machine size) and other fields; see full list here: https://eksctl.io/introduction/
+
+    * The previous step may take several minutes. Please ensure that the cluster is up and running either by checking the console or running `kubectl get nodes` in the terminal. 
+        * If `kubectl` commands do not work, but you see your cluster in the console, please ensure the cluster configuration was in fact added to the Kubernetes config file by running `eksctl utils write-kubeconfig --cluster={cluster_name}`
+
+2. Docker
+
+    **NOTE:** For setup in Azure, you can keep the cardinal repo on your local machine. We will be building a Docker image for cardinal locally and pushing it to an image repository. This is different from setup in Google Cloud.
+
+    * Install [Docker Desktop](https://docs.docker.com/desktop/) onto your machine and make sure it is running.
+    * Make a Dockerhub account if you don't have one already.
+    * Clone the cardinal repo onto your machine and change directories into it.
+
+    `git clone https://github.com/multiparty/cardinal.git`
+    
+    `cd cardinal`
+
+    * Move the Dockerfile from the `eks_docker` directory to the main cardinal directory (either on your file system or it your terminal with the following line).
+
+    `mv eks_docker/Dockerfile .`
+    * Edit the Dockerfile to reflect the region of your cluster. Then enter the AWS credentials for the account in which your dataset is stored, the bucket and key names for your dataset, and the bucket name to write the output of the computation to. If you intend to start multiple clusters (i.e. one for each party) in this AWS account, you will need to edit, build, and push this Dockerfile for each one under a different tag.
+    * In the terminal, run `docker build -t {name_of_your_Dockerhub_repo}/cardinal:{tag} .` where `tag` can be any string that helps you identify what version of this image you are working with or building. (e.g. hicsail/cardinal:eks-east1)
+    * Run `docker push {name_of_your_image_repo}/cardinal:{tag}` to push the image you just made to your Dockerhub repository.
+
+3. Kubernetes - Deploying your Cardinal image(s)
+    * Please locate the file cardinal-depl.yaml in the top-level directory of the cardinal repo. Edit line 19 in the file to point to the image URI of the image you pushed in step 2 (e.g. docker.io/hicsail/cardinal:eks-east1).
+    * Make sure your current Kubernetes context is still the EKS cluster you just created.
+    * Make sure you are still in the top-level directory of the cardinal repo and run `kubectl apply -f cardinal-depl.yaml`. This will create a Deployment of cardinal and LoadBalancer Service with an external hostname that you can reach.
+    * You can find the external hostname of the Service in the terminal using `kubectl get service`. In the browser, if you navigate to that hostname with the port 5000 and you see a page with just the word "homepage" on it, that means the cardinal server is up and running.
+
+You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
