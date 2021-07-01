@@ -7,3 +7,5 @@ Below is a guide to setting up the Cardinal system on three different cloud prov
 - [[AWS]]
 
 Follow this guide on [[Workflows]] to run workflows after you have set up your cloud environment(s).
+
+For profiling information, look at [[Profiling]]
