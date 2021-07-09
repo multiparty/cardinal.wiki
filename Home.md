@@ -10,4 +10,4 @@ Follow this guide on [[Workflows]] to run workflows after you have set up your c
 
 We have included some timing measures of the different steps of the workflow process under [[Profiling]].
 
-Take a look at the [Cardinal API] page to see all the exposed endpoints on the cardinal server.
+Take a look at the [[Cardinal API]] page to see all the exposed endpoints on the cardinal server.
