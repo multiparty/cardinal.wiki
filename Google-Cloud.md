@@ -19,9 +19,9 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
 
         `mv gke_docker/Dockerfile .`
 
-   * Edit the Dockerfile to reflect the project and region of the cluster you will create. Then enter the AWS credentials for the account in which your dataset is stored, the bucket and key names for your dataset, and the bucket name to write the output of the computation to. If you intend to start multiple clusters (i.e. one for each party) in this project, you will need to edit, build, and push this Dockerfile for each one.
-    * The easiest way to work with Docker images in GCP is using Google's Container Registry, so we will be pushing our image(s) to that. If prompted, authorize Cloud Shell to make Google Cloud API calls.
-        * Run `docker build -t gcr.io/${PROJECT_ID}/cardinal:{tag} .` where `tag` can be filled with anything that helps you identify what version of this image you are using.
+   * Edit the Dockerfile to reflect the project and region of the cluster you will create. Then enter the AWS credentials for the account in which your dataset is stored. If you intend to start multiple clusters (i.e. one for each party) in this project, you will need to edit, build, and push this Dockerfile for each one.
+    * The easiest way to work with Docker images in GCP is using Google's Container Registry, so we will be pushing our image(s) there. If prompted, authorize Cloud Shell to make Google Cloud API calls.
+        * Run `docker build -t gcr.io/${PROJECT_ID}/cardinal:{tag} .` where `tag` can be filled with anything that helps you identify what version of this image you are using (i.e. cardinal:gke-east1).
         * Run `gcloud services enable containerregistry.googleapis.com` to enable the Container Registry API.
         * Run `gcloud auth configure-docker` to authenticate to the Container Registry API
         * Run `docker push gcr.io/${PROJECT_ID}/cardinal:{tag}` to push the image to the Container Registry.
@@ -58,13 +58,5 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
         * Click "Expose" to create the Kubernetes Service.
         * When the Load Balancer is ready, the Service details page opens.
         * You can find the external IP address near the bottom of this page. Test that the deployment worked by going to this IP address - you should just see the word "homepage" when you do so.
-
-5. IP Addresses
-
-    The last thing that your cluster(s) needs in order to run workflows is a set of allocated external IP addresses.
-    * Navigate to the "VPC Network" tab in the main project sidebar on the left.
-    * For each cluster you have, allocate the following IP addresses:
-        * A number of IP addresses whose description says "congregation". Each cluster will need a "congregation" IP address for each workflow, but for a toy example, one "congregation" IP address per cluster is enough.
-        * A number of IP addresses whose description says "jiff_server". Only one IP per workflow is required, so for a toy example, just one "jiff_server" IP address is required.
 
 You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
