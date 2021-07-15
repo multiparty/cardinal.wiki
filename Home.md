@@ -1,6 +1,19 @@
-This library is intended to manage the orchestration of relational workflows under [MPC](https://en.wikipedia.org/wiki/Secure_multi-party_computation) using the library [Congregation](https://github.com/multiparty/congregation) as a query compiler.
+Cardinal is intended to manage the orchestration of relational workflows under [MPC](https://en.wikipedia.org/wiki/Secure_multi-party_computation) using the library [Congregation](https://github.com/multiparty/congregation) as a query compiler. It has a database and few end points to interact with the database. Look at the [[Cardinal API]] for more.
 
-Below is a guide to setting up the Cardinal system on three different cloud providers.
+To get started with cardinal, first you will need to host and populate the database you will be using. See the instructions at [[Hosting and Populating the Database]] to do that.
+
+Once your database is ready, you will need to edit an environment file with the location and credentials of your database for cardinal to use.
+1. Create a file called `.env` in the top level directory of the cardinal repo if you do not already have one.
+2. Enter the following lines into the file:
+```
+MYSQL_HOST= "{endpoint}"
+MYSQL_PORT= {port}
+MYSQL_USER= "{username}"
+MYSQL_PASSWORD= "{password}"
+MYSQL_DB= "{database name}"
+```
+
+Below is a guide to deploying cardinal on three different cloud providers.
 
 - [[Google Cloud]]
 - [[Azure]]  
