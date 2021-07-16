@@ -16,29 +16,41 @@ Before deploying cardinal, you will need to host and populate a database for it.
 
 
 ## Populating the database
-1. 
+1. First connect to your database and run the SQL script included in the repo called `cardinal-creation-script.sql` to create the necessary schemas/tables.
+2. The following are the tables that will be created:
 
+`dataset` (available datasets, their locations, and their parties):
+| id (INT)       | dataset_id (STRING)| source_key (STRING)          | source_bucket (STRING)  | pid (INT)             |
+| -------------- | -------------------| ---------------------------- | ----------------------- | --------------------- |
+| {unique number}| {unique string}    | {path to base storage bucket}| {path to file in bucket}| {which party's shares}|
 
+`workflow` (available workflows, their locations, and their JIFF configurations):
+|source_key (STRING)|source_bucket (STRING)|operation (STRING)|dataset_id (STRING)|big_number (BOOL)|fixed_point (BOOL)|decimal_digits (INT)| integer_digits (INT)|negative_number (BOOL)|zp (INT)|
+|-|-|-|-|-|-|-|-|-|-|
+|{path to file in bucket}|{path to base storage bucket}|{which operation is being run}|{ID of dataset}|{whether to use bigNumber ext}|{whether to use fixedPoint ext}|{whether to use decimalDigits}|{whether to use integerDigits}|{whether to use negativeNumber ext}|{value of prime}|
 
+`jiff_server` (INTERNAL: all active JIFF servers - used to track running jobs):
+| workflow_name (STRING)      | ip_addr (STRING)       |
+|-----------------------------|------------------------|
+| {name of workflow (unique)} | {IP address of server} |
 
+`pod` (INTERNAL: all running pods):
+| id (INT)        | workflow_name (STRING)| pid (INT)           | ip_addr                            |
+|-----------------|-----------------------|---------------------|------------------------------------|
+| {unique number} | {name of workflow}    | {which party's pod} | {IP address of associated service} |
 
+3. For **only the `dataset` and `workflow` tables**, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The file locations should be ones you can access with the credentials that you will eventually put in your cardinal deployment.
+4. Open a terminal and make sure you are in the top level directory of the cardinal repo. Make sure you have a .env file here, filled out as shown below and then run the following command on each of your .csv/.xlsx files to populate the database:
 
+**.env file:**
+```
+MYSQL_HOST= "{endpoint}"
+MYSQL_PORT= {port}
+MYSQL_USER= "{username}"
+MYSQL_PASSWORD= "{password}"
+MYSQL_DB= "{database name}"
+```
 
+**Populate command:** `python csv_script.py {path_to_csv}`
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+5. You are now ready to make cardinal deployments.
