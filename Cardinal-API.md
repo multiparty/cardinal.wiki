@@ -29,7 +29,7 @@ Returns the started Jiff server's IP.
 ```
 
 ### /api/submit ###
-Use to start processing the workflow, uses information submitted from submit_dataset, submit_workflow, and start_jiff_server.
+Use to start processing the workflow. Chamberlain submits this information from its database.
 ```json
 {
     "workflow_name": computation_settings['workflow_name'],
