@@ -51,7 +51,7 @@ Use to start processing the workflow. Chamberlain submits this information from 
 ```
 
 ### /api/submit_ip_address ###
-
+#### Deprecated ####
 This is internal and deprecated. Cardinal instances now submit directly to the database. 
 Posting to this endpoint will still submit a pod to the database, but it should be unnecessary. 
 ```json
