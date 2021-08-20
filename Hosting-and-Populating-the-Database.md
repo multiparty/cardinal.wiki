@@ -72,8 +72,9 @@ Before deploying cardinal, you will need to host and populate a database for it.
 | memory_usage  | int(11)       | how much memory was being used at a particular time |
 | timestamp     | time          | time of this ping |
 
-3. For **only the `dataset` table**, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The file locations should be ones you can access with the credentials that you will eventually put in your cardinal deployment.
-4. Open a terminal and make sure you are in the top level directory of the cardinal repo. Make sure you have a .env file here, filled out as shown below and then run the following command on each of your .csv/.xlsx files to populate the database:
+3. Upload your datasets to a storage bucket in the same account as your cardinal deployment.
+4. For **only the `dataset` table**, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the datasets you would like to include in the database. The file locations should match the paths of whatever files you uploaded in the previous step.
+5. Open a terminal and make sure you are in the top level directory of the cardinal repo. Make sure you have a .env file here, filled out as shown below and then run the following command on each of your .csv/.xlsx files to populate the database:
 
 **.env file:**
 ```
