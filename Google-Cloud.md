@@ -64,7 +64,7 @@ You are now set up to run workflows using Cardinal! You can follow the instructi
 
 
 ## Dockerfile
-Below is an example Dockerfile for deploying cardinal on GKE:
+Below is a template Dockerfile for deploying cardinal on GKE:
 ```
 FROM python:3.7
 
