@@ -31,7 +31,7 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
 
         `mv gke_docker/Dockerfile .`
 
-   * Edit the Dockerfile to reflect the project and region of the cluster that you just created. Then enter the AWS credentials for the account where your cardinal results will be sent. If you intend to start multiple clusters (i.e. one for each party) in this project, you will need to edit, build, and push this Dockerfile for each one.
+   * Edit the Dockerfile to reflect the project and region of the cluster that you just created. Then enter the AWS credentials for the account where your cardinal results will be sent. If you intend to start multiple clusters (i.e. one for each party) in this project, you will need to edit, build, and push this Dockerfile for each one. Please see below for a detailed explanation of the Dockerfile format.
     * The easiest way to work with Docker images in GCP is using Google's Container Registry, so we will be pushing our image(s) there. If prompted, authorize Cloud Shell to make Google Cloud API calls.
         * Run `docker build -t gcr.io/${PROJECT_ID}/cardinal:{tag} .` where `tag` can be filled with anything that helps you identify what version of this image you are using (i.e. cardinal:gke-east1).
         * Run `gcloud services enable containerregistry.googleapis.com` to enable the Container Registry API.
@@ -61,3 +61,38 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
         * You can find the external IP address near the bottom of this page. Test that the deployment worked by going to this IP address - you should just see the word "homepage" when you do so.
 
 You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
+
+
+## Dockerfile
+Below is an example Dockerfile for deploying cardinal on GKE:
+```
+FROM python:3.7
+
+RUN mkdir /cardinal
+WORKDIR /cardinal
+ADD . /cardinal/
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+#------------------#
+# CHANGE AS NEEDED #
+#------------------#
+# Environment information
+ENV PORT=5000
+ENV CLOUD_PROVIDER="GKE"
+ENV INFRA="GCP"
+ENV PROJECT="{project ID}"
+ENV REGION="{cluster region}"
+ENV CONGREGATION="{image URI of congregation image you would like to use}"
+
+# profile flag - set to "true" to receive profiling timestamps with each workflow
+ENV PROFILE="false"
+
+# Information for pushing results to AWS S3 bucket
+ENV AWS_REGION="{region of public-read results bucket}"
+ENV AWS_ACCESS_KEY_ID="{access key for owner account of bucket}"
+ENV AWS_SECRET_ACCESS_KEY="{secret access key for owner account of bucket}"
+ENV DESTINATION_BUCKET="{name of public-read results bucket}"
+
+CMD ["python", "/cardinal/wsgi.py"]
+```
