@@ -28,7 +28,7 @@ This is a guide to setting up Cardinal as an orchestrator on AWS.
     * Move the Dockerfile from the `eks_docker` directory to the main cardinal directory (either on your file system or it your terminal with the following line).
 
     `mv eks_docker/Dockerfile .`
-    * Edit the Dockerfile to reflect the region of your cluster. Then enter the AWS credentials for the account where your cardinal results will be sent. If you intend to start multiple clusters (i.e. one for each party) in this AWS account, you will need to edit, build, and push this Dockerfile for each one under a different tag.
+    * Edit the Dockerfile to reflect the region of your cluster. Then enter the AWS credentials for the account where your cardinal results will be sent. Finally, change the image URI of the congregation image that you wish to use. If you intend to start multiple clusters (i.e. one for each party) in this AWS account, you will need to edit, build, and push this Dockerfile for each one under a different tag. Please see below for a template Dockerfile.
     * In the terminal, run `docker build -t {name_of_your_Dockerhub_repo}/cardinal:{tag} .` where `tag` can be any string that helps you identify what version of this image you are working with or building. (e.g. hicsail/cardinal:eks-east1)
     * Run `docker push {name_of_your_image_repo}/cardinal:{tag}` to push the image you just made to your Dockerhub repository.
 
@@ -40,3 +40,38 @@ This is a guide to setting up Cardinal as an orchestrator on AWS.
     * You can find the external hostname of the Service in the terminal using `kubectl get service`. In the browser, if you navigate to that hostname with the port 5000 and you see a page with just the word "homepage" on it, that means the cardinal server is up and running.
 
 You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
+
+
+## Dockerfile
+Below is a template Dockerfile for deploying cardinal on AWS:
+```
+FROM python:3.7
+
+RUN mkdir /cardinal
+WORKDIR /cardinal
+ADD . /cardinal/
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+#------------------#
+# CHANGE AS NEEDED #
+#------------------#
+# Environment information
+ENV PORT=5000
+ENV CLOUD_PROVIDER="EKS"
+ENV INFRA="AWS"
+ENV REGION="{cluster region}"
+ENV CONGREGATION="{image URI of congregation image you would like to use}"
+
+# profile flag - set to "true" to receive profiling timestamps with each workflow
+ENV PROFILE="false"
+
+# Information for curia
+ENV AWS_REGION="{region of public-read results bucket}"
+ENV AWS_ACCESS_KEY_ID="{access key for owner account of bucket}"
+ENV AWS_SECRET_ACCESS_KEY="{secret access key for owner account of bucket}"
+ENV DESTINATION_BUCKET="{name of public-read results bucket}"
+
+CMD ["python", "/cardinal/wsgi.py"]
+
+```
