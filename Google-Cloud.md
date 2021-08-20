@@ -31,7 +31,7 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
 
         `mv gke_docker/Dockerfile .`
 
-   * Edit the Dockerfile to reflect the project and region of the cluster that you just created. Then enter the AWS credentials for the account where your cardinal results will be sent. If you intend to start multiple clusters (i.e. one for each party) in this project, you will need to edit, build, and push this Dockerfile for each one. Please see below for a detailed explanation of the Dockerfile format.
+   * Edit the Dockerfile to reflect the project and region of the cluster that you just created. Then enter the AWS credentials for the account where your cardinal results will be sent. Finally, change the image URI of the congregation image that you wish to use.  If you intend to start multiple clusters (i.e. one for each party) in this project, you will need to edit, build, and push this Dockerfile for each one. Please see below for a template Dockerfile.
     * The easiest way to work with Docker images in GCP is using Google's Container Registry, so we will be pushing our image(s) there. If prompted, authorize Cloud Shell to make Google Cloud API calls.
         * Run `docker build -t gcr.io/${PROJECT_ID}/cardinal:{tag} .` where `tag` can be filled with anything that helps you identify what version of this image you are using (i.e. cardinal:gke-east1).
         * Run `gcloud services enable containerregistry.googleapis.com` to enable the Container Registry API.
