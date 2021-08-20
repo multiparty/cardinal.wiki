@@ -1,10 +1,10 @@
-This is a guide to setting up a Cardinal cluster as an orchestrator on AWS.
+This is a guide to setting up Cardinal as an orchestrator on AWS.
 
 1. Elastic Kubernetes service - creating a cluster
 
-    * Make sure the file `~/.aws/credentials` on your machine contains the access key ID and secret access key for the correct AWS account.  If you are using a root account, you will not need to worry about permissions for the remaining steps. For IAM accounts, please see the following list of the minimum permissions that the account must be granted: https://github.com/weaveworks/eksctl/blob/main/userdocs/src/usage/minimum-iam-policies.md 
+    * Make sure the file `~/.aws/credentials` on your machine contains the access key ID and secret access key for the correct AWS account.  If you are using a root account, you should not have any permissions issues for the remaining steps. For IAM accounts, please see the following list of the minimum permissions that the account must be granted: https://github.com/weaveworks/eksctl/blob/main/userdocs/src/usage/minimum-iam-policies.md 
     * Install `eksctl` on your machine: https://eksctl.io/introduction/#installation
-    * Create an EKS cluster via the terminal using the following command (this should also add the cluster configuration to your local Kubernetes config file and switch your context to the this cluster):
+    * Create an EKS cluster via the terminal using the following command (this should also add the cluster configuration to your local Kubernetes config file and switch your context to this cluster):
 
     `eksctl create cluster --name {cluster_name} --version {Kubernetes version number} --region {region_code} --nodes {number_of_nodes}`
     
@@ -28,12 +28,12 @@ This is a guide to setting up a Cardinal cluster as an orchestrator on AWS.
     * Move the Dockerfile from the `eks_docker` directory to the main cardinal directory (either on your file system or it your terminal with the following line).
 
     `mv eks_docker/Dockerfile .`
-    * Edit the Dockerfile to reflect the region of your cluster. Then enter the AWS credentials for the account in which your dataset is stored. If you intend to start multiple clusters (i.e. one for each party) in this AWS account, you will need to edit, build, and push this Dockerfile for each one under a different tag.
+    * Edit the Dockerfile to reflect the region of your cluster. Then enter the AWS credentials for the account where your cardinal results will be sent. If you intend to start multiple clusters (i.e. one for each party) in this AWS account, you will need to edit, build, and push this Dockerfile for each one under a different tag.
     * In the terminal, run `docker build -t {name_of_your_Dockerhub_repo}/cardinal:{tag} .` where `tag` can be any string that helps you identify what version of this image you are working with or building. (e.g. hicsail/cardinal:eks-east1)
     * Run `docker push {name_of_your_image_repo}/cardinal:{tag}` to push the image you just made to your Dockerhub repository.
 
 3. Kubernetes - Deploying your Cardinal image(s)
-    * Please locate the file cardinal-depl.yaml in the top-level directory of the cardinal repo. Edit line 19 in the file to point to the image URI of the image you pushed in step 2 (e.g. docker.io/hicsail/cardinal:eks-east1).
+    * Please locate the file cardinal-depl.yaml in the top-level directory of the cardinal repo. Edit line 19 in the file to point to the image URI of the image you pushed in step 2 (e.g. docker.io/hicsail/cardinal:eks-east1). You may also edit any lines having to do with the deployment and service names if you wish, provided they are consistent across the file.
     * Make sure your current Kubernetes context is still the EKS cluster you just created.
     * Make sure you are still in the top-level directory of the cardinal repo and run `kubectl apply -f role_def.yaml` and `kubectl apply -f role_binding_def.yaml` to give the cluster full Kubernetes API permissions.
     * Make sure you are still in the top-level directory of the cardinal repo and run `kubectl apply -f cardinal-depl.yaml`. This will create a Deployment of cardinal and LoadBalancer Service with an external hostname that you can reach.
