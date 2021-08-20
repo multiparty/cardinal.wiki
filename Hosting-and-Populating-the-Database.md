@@ -19,29 +19,60 @@ Before deploying cardinal, you will need to host and populate a database for it.
 
 ## Populating the database
 1. First connect to your database and run the SQL script included in the repo called `cardinal-creation-script.sql` to create the necessary schemas/tables.
-2. The following are the tables that will be created:
+2. The following are the tables that will be created and their schemas:
 
 `dataset` (available datasets, their locations, and their parties):
-| id (INT)       | dataset_id (STRING)| source_key (STRING)          | source_bucket (STRING)  | pid (INT)             |
-| -------------- | -------------------| ---------------------------- | ----------------------- | --------------------- |
-| {unique number}| {unique string}    | {path to base storage bucket}| {path to file in bucket}| {which party's shares}|
 
-`workflow` (available workflows, their locations, and their JIFF configurations):
-|source_key (STRING)|source_bucket (STRING)|operation (STRING)|dataset_id (STRING)|big_number (BOOL)|fixed_point (BOOL)|decimal_digits (INT)| integer_digits (INT)|negative_number (BOOL)|zp (INT)|
-|-|-|-|-|-|-|-|-|-|-|
-|{path to file in bucket}|{path to base storage bucket}|{which operation is being run}|{ID of dataset}|{whether to use bigNumber ext}|{whether to use fixedPoint ext}|{whether to use decimalDigits}|{whether to use integerDigits}|{whether to use negativeNumber ext}|{value of prime}|
+| Field         | Type         | Description |
+|---------------|--------------|-------------|
+| id            | int(11)      | auto-incremented ID of dataset internally |
+| dataset_id    | varchar(150) | user-provided identifier of dataset (some unique string) |
+| source_bucket | varchar(150) | bucket name of where the dataset is stored (must be under the same account as your cardinal) |
+| source_key    | varchar(150) | file path within the bucket for your dataset | 
+| pid           | int(11)      | which party's section of the data this row represents | 
+
 
 `jiff_server` (INTERNAL: all active JIFF servers - used to track running jobs):
-| workflow_name (STRING)      | ip_addr (STRING)       |
-|-----------------------------|------------------------|
-| {name of workflow (unique)} | {IP address of server} |
+| Field         | Type         | Description |
+|---------------|--------------|-------------|
+| workflow_name | varchar(150) | name of the workflow using this JIFF server |
+| ip_addr       | varchar(150) | IP address of server |
 
 `pod` (INTERNAL: all running pods):
-| id (INT)        | workflow_name (STRING)| pid (INT)           | ip_addr                            |
-|-----------------|-----------------------|---------------------|------------------------------------|
-| {unique number} | {name of workflow}    | {which party's pod} | {IP address of associated service} |
+| Field         | Type         | Description |
+|---------------|--------------|-------------|
+| id            | int(11)      | auto-incremented ID of pod internally |
+| workflow_name | varchar(150) | name of workflow using this pod |
+| pid           | int(11)      | party that is using this pod |
+| ip_addr       | varchar(150) | IP address of pod's service  |
 
-3. For **only the `dataset` and `workflow` tables**, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The file locations should be ones you can access with the credentials that you will eventually put in your cardinal deployment.
+`pod_event_timestamp` (INTERNAL: timestamps for profiling different parts of a workflow):
+| Field                | Type         | Description |
+|----------------------|--------------|-------------|
+| id                   | int(11)      | auto-incremented ID of row internally |
+| workflow_name        | varchar(150) | name of workflow whose timestamps are in this row |
+| pid                  | int(11)      | party to whom timestamps belong |
+| jiff_server_launched | time         | when the JIFF server was launched |
+| service_ip_retrieved | time         | when the congregation service IP was retrieved |
+| exchanged_ips        | time         | when the other cardinals' IPs were both received  |
+| built_specs_configs  | time         | when all the K8s specs were built  |
+| launched_config      | time         | when the config map was launched  |
+| launched_pod         | time         | when the congregation pod was launched  |
+| pod_succeeded        | time         | when the pod succeeded  |
+| workflow_stopped     | time         | when the workflow was stopped  |
+
+`pod_resource_consumption` (INTERNAL: how much CPU and memory the pods use):
+
+| Field         | Type          | Description |
+|---------------|---------------|-------------|
+| id            | int(11)       | auto-incremented ID of row internally |
+| pid           | int(11)       | party whose stats these are |
+| workflow_name | varchar(1000) | name of workflow whose stats these are |
+| cpu_usage     | int(11)       | how much CPU was being used at a particular time |
+| memory_usage  | int(11)       | how much memory was being used at a particular time |
+| timestamp     | time          | time of this ping |
+
+3. For **only the `dataset` table**, prepare a **separate .csv or .xlsx file** where the headers match the table's column names, that includes all the rows you would like to include in the database. The file locations should be ones you can access with the credentials that you will eventually put in your cardinal deployment.
 4. Open a terminal and make sure you are in the top level directory of the cardinal repo. Make sure you have a .env file here, filled out as shown below and then run the following command on each of your .csv/.xlsx files to populate the database:
 
 **.env file:**
