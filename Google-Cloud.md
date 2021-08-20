@@ -1,4 +1,4 @@
-This is a guide to setting up a Cardinal cluster as an orchestrator on Google Cloud.
+This is a guide to setting up Cardinal as an orchestrator on Google Cloud.
 
 These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes-engine/docs/tutorials/hello-app?hl=en_US#building_the_container_image) with some Cardinal-specific steps.
 
