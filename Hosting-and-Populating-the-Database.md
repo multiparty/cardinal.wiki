@@ -7,8 +7,10 @@ Before deploying cardinal, you will need to host and populate a database for it.
     1. Click the "Easy create" option on top, and select "MySQL" for the engine type. 
     2. For now, we use a free tier instance size, but please change this to fit your needs.
     3. Name your database and set your username and password. 
-    4. Click "Create".
-4. If you had AWS generate the password for you, please make sure to **click "View credentials details"** in the blue loading box at the top of the screen to copy your password.
+    4. In the "Connectivity" section, click "Yes" for Public Access.
+    5. For VPC security groups, select a security group that allows inbound traffic from whatever IPs need to access your database (i.e. your machine and the cardinal servers at the very least).
+    6. Click "Create".
+4. If you had AWS generate a password for you, please make sure to **click "View credentials details"** in the blue loading box at the top of the screen to copy your password.
 5. You can now access this database via the terminal.
     1. Click the database you just created and look under the "Connectivity and security" tab to find the database endpoint and port.
     2. Run `mysql -h {endpoint} -P {port} -u {username} -p` and then enter your password in the terminal to access your database.
