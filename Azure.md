@@ -39,7 +39,7 @@ You are now set up to run workflows using Cardinal! You can follow the instructi
 
 
 ## Dockerfile
-Below is template Dockerfile for deploying cardinal on Azure AKS:
+Below is a template Dockerfile for deploying cardinal on Azure AKS:
 ```
 FROM python:3.7
 
