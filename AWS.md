@@ -28,7 +28,13 @@ This is a guide to setting up Cardinal as an orchestrator on AWS.
     * Move the Dockerfile from the `eks_docker` directory to the main cardinal directory (either on your file system or it your terminal with the following line).
 
     `mv eks_docker/Dockerfile .`
-    * Edit the Dockerfile to reflect the region of your cluster. Then enter the AWS credentials for the account where your cardinal results will be sent. Finally, change the image URI of the congregation image that you wish to use. If you intend to start multiple clusters (i.e. one for each party) in this AWS account, you will need to edit, build, and push this Dockerfile for each one under a different tag. Please see below for a template Dockerfile.
+    * Edit the following fields in the Dockerfile:
+        * Change `REGION` to match the region of your cluster. 
+        * Set `CONGREGATION` to the image URI of the [Congregation](https://github.com/multiparty/congregation) image you would like to use.
+        * Set `PROFILE` to `'true'` or `'false'` depending on whether you would like this deployment to save profiling information for each workflow.
+        * Enter the AWS credentials for the account where your cardinal results will be sent. 
+        * Set `DESTINATION_BUCKET` to the name of the bucket in the above AWS account where your results will be sent.
+        * If you intend to start multiple clusters (i.e. one for each party) in this AWS account, you will need to edit, build, and push this Dockerfile for each one under a different tag. Please see below for a template Dockerfile.
     * In the terminal, run `docker build -t {name_of_your_Dockerhub_repo}/cardinal:{tag} .` where `tag` can be any string that helps you identify what version of this image you are working with or building. (e.g. hicsail/cardinal:eks-east1)
     * Run `docker push {name_of_your_image_repo}/cardinal:{tag}` to push the image you just made to your Dockerhub repository.
 
