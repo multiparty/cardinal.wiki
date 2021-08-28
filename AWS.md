@@ -32,7 +32,7 @@ This is a guide to setting up Cardinal as an orchestrator on AWS.
     * Edit the following fields in the Dockerfile:
         * Change `REGION` to match the region of your cluster. 
         * Set `CONGREGATION` to the image URI of the [Congregation](https://github.com/multiparty/congregation) image you would like to use. See note below about Congregation images.
-        * Set CHAMBERLAIN to the IP address or hostname of your deployed chamberlain server.
+        * Set `CHAMBERLAIN` to the IP address or hostname of your deployed chamberlain server.
         * Set `PROFILE` to `'true'` or `'false'` depending on whether you would like this deployment to save profiling information for each workflow.
         * Enter the AWS credentials for the account where your cardinal results will be sent. 
         * Set `DESTINATION_BUCKET` to the name of the bucket in the above AWS account where your results will be sent.
