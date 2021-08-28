@@ -19,7 +19,7 @@ Before deploying cardinal, you will need to host and populate a database for it.
 
 ## Populating the database
 
-If you have several datasets that you want to add to the database, you may find it helpful to go through the following steps to pre-populate your database before running workflows.  If you only have a few datasets to add, you may also add them using the [[Cardinal API]].
+If you have several datasets that you want to add to the database, you may find it helpful to go through the following steps to pre-populate your database before running workflows.  If you only have a few datasets to add, you may deploy cardinal first and then add the datasets using the [[Cardinal API]].
 
 1. First connect to your database and run the SQL script included in the repo called `cardinal-creation-script.sql` to create the necessary schemas/tables.
 2. The following are the tables that will be created and their schemas:
