@@ -26,7 +26,7 @@ Below is a guide to deploying cardinal on three different cloud providers.
 - [[AWS]]
 
 
-Follow this guide on [[Workflows]] to run workflows after you have set up your cloud environment(s).
+After you have set up your cloud environment(s) you can use [chamberlain](https://github.com/multiparty/chamberlain) to run workflows.
 
 We have included some timing measures of the different steps of the workflow process under [[Profiling]].
 
