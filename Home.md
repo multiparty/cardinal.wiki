@@ -2,7 +2,7 @@ Cardinal is intended to manage the orchestration of relational workflows under [
 
 Here is a list of everything you need to have in place before you run workflows (database hosting and cardinal deployment are further explained below):
 - A database with the tables and data described in the [[Hosting and Populating the Database]] section.
-- An Amazon S3 bucket that is publicly readable whose account you have access tokens for.
+- An Amazon S3 bucket that is publicly readable whose account you have access tokens for. This will be where the results from your cardinals will be written.
 - As many deployed cardinal instances as you have parties in your computation. These cardinals should have the aforementioned access tokens in their Dockerfiles.
 - A running [chamberlain](https://github.com/multiparty/chamberlain) server and updated chamberlain database (if you intend to run your workflows using chamberlain).
 
