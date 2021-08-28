@@ -14,10 +14,13 @@ Before deploying cardinal, you will need to host and populate a database for it.
 5. You can now access this database via the terminal.
     1. Click the database you just created and look under the "Connectivity and security" tab to find the database endpoint and port.
     2. Run `mysql -h {endpoint} -P {port} -u {username} -p` and then enter your password in the terminal to access your database.
-6. Now, you must populate the database.
+6. Now, you can populate the database.
 
 
 ## Populating the database
+
+If you have several datasets that you want to add to the database, you may find it helpful to go through the following steps to pre-populate your database before running workflows.  If you only have a few datasets to add, you may also add them using the [[Cardinal API]].
+
 1. First connect to your database and run the SQL script included in the repo called `cardinal-creation-script.sql` to create the necessary schemas/tables.
 2. The following are the tables that will be created and their schemas:
 
