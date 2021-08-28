@@ -12,6 +12,7 @@ This is a guide to setting up Cardinal as an orchestrator on AWS.
 
     * The previous step may take several minutes. Please ensure that the cluster is up and running either by checking the console or running `kubectl get nodes` in the terminal. 
         * If `kubectl` commands do not work, but you see your cluster in the console, please ensure the cluster configuration was in fact added to the Kubernetes config file by running `eksctl utils write-kubeconfig --cluster={cluster_name}`
+    * Finally, to make sure the nodes in your cluster have S3 access, follow steps 1-4 [here](https://docs.aws.amazon.com/eks/latest/userguide/create-node-role.html) to find the permissions that your cluster has. Then click "Attach policies" and add the "AmazonS3FullAccess" policy.
 
 2. Docker
 
