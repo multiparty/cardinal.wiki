@@ -34,7 +34,8 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
    * Edit the following fields in the Dockerfile: 
         * Change `PROJECT_ID` to match your Google Cloud project ID.
         * Change `REGION` to match the region of your cluster. 
-        * Set `CONGREGATION` to the image URI of the [Congregation](https://github.com/multiparty/congregation) image you would like to use.
+        * Set `CONGREGATION` to the image URI of the [Congregation](https://github.com/multiparty/congregation) image you would like to use. See note below about Congregation images.
+        * Set `CHAMBERLAIN` to the IP address or hostname of your deployed chamberlain server.
         * Set `PROFILE` to `'true'` or `'false'` depending on whether you would like this deployment to save profiling information for each workflow.
         * Enter the AWS credentials for the account where your cardinal results will be sent. 
         * Set `DESTINATION_BUCKET` to the name of the bucket in the above AWS account where your results will be sent.
@@ -69,6 +70,8 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
 
 You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
 
+### Congregation
+If you do not know of a publicly available Congregation Docker image that you would like to use, you are welcome to build, push, and use your own. Please see the repository [catechism](https://github.com/multiparty/catechism) to see what the current configuration of the pushed Congregation images are. There you will see directories labeled by which backend is being used in that particular image. Inside each directory will be a `push_pull.py` script, a bash script, and a Dockerfile that specifies which libraries to clone to the image and then runs the bash script. To make a new congregation image, simply copy the file structure of an existing one, make the changes you would like to make, and then build and push the image in the same way that we built and pushed the cardinal images.
 
 ## Dockerfile
 Below is a template Dockerfile for deploying cardinal on GKE:
@@ -91,6 +94,7 @@ ENV INFRA="GCP"
 ENV PROJECT="{project ID}"
 ENV REGION="{cluster region}"
 ENV CONGREGATION="{image URI of congregation image you would like to use}"
+ENV CHAMBERLAIN="{IP/hostname of deployed chamberlain server}"
 
 # profile flag - set to "true" to receive profiling timestamps with each workflow
 ENV PROFILE="false"
