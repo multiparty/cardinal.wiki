@@ -1,5 +1,24 @@
 Before deploying cardinal, you will need to host and populate a database for it. Below are the instructions for how to host the database on AWS's RDS service.
 
+## Upload your datasets
+Before creating and populating your database, you should make sure that the datasets you want to run workflows on are stored at the appropriate storage locations.
+1. Cardinals deployed on Google Cloud:
+    1. Log into your Google Cloud console.
+    2. In the side menu, find and click "Cloud Storage" under the "Storage" submenu.
+    3. Click "Create Bucket" at the top if you don't already have a bucket you want to use. (The name of this bucket may be referred to as the "source_bucket" in cardinal workflows)
+    4. Click into your bucket and click "Upload Files" to upload a single dataset to this bucket, or "Upload Folder" to upload an entire folder of datasets. (The file path of dataset file within the bucket will be referred to as its "source_key" in cardinal workflows)
+2. Cardinals deployed on Amazon EKS:
+    1. Log into your AWS console.
+    2. In the "Services" menu, click "S3."
+    3. Click "Create Bucket" at the top if you don't already have a bucket you want to use. (The name of this bucket may be referred to as the "source_bucket" in cardinal workflows)
+    4. Click into your bucket and click "Upload." Then click either "Add files" or "Add folder" to add your dataset files to this bucket. (The file path of dataset file within the bucket will be referred to as its "source_key" in cardinal workflows)
+3. Cardinals deployed on Azure AKS:
+    1. Log into your Azure console.
+    2. Under "Azure resources" click "Storage Accounts" and then click "Create" if you don't already have a storage account.
+    3. Once your storage account has been made, click into the account and then click "Containers" in the left-side menu under "Data Storage."
+    4. Click "Container" if you don't already have a container you want to use. (The name of this container may be referred to as the "source_bucket" in cardinal workflows)
+    5. Click into the container and click "Upload" to upload your dataset files to this container. (The file path of dataset file within the bucket will be referred to as its "source_key" in cardinal workflows)
+
 ## Hosting the Database
 1. Log into your AWS account and navigate to the RDS section. (make sure your account has full RDS permissions)
 2. Click "Databases" on the lefthand menu.
