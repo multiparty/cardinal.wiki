@@ -30,17 +30,17 @@ Returns the started Jiff server's IP.
 
 ### /api/submit ###
 Use to start processing the workflow. Chamberlain submits this information from its database.
-```json
+```
 {
-    "workflow_name": computation_settings['workflow_name'],
-    "dataset_id": computation_settings['dataset_id'],
-    "operation": computation_settings['operation'],
-    "cardinal_ip": IP,
-    "workflow_source_bucket": computation_settings['workflow_source_bucket'],
-    "workflow_source_key": computation_settings['workflow_source_key'],
+    "workflow_name": "name",
+    "dataset_id": "dataset_id",
+    "operation": "operation",
+    "cardinal_ip": IP (with port),
+    "workflow_source_bucket": "bucket-name",
+    "workflow_source_key": "file/path/within/bucket",
     "PID": PID,
-    "other_cardinals": [x for x in cardinals if not x == (PID, IP)],
-    "jiff_server": jiff_server_IP,
+    "other_cardinals": [[2, "12.34.56:80"], [3, "98.76.54:80"]],
+    "jiff_server": jiff_server_IP (returned from submit_jiff_server endpoint),
     "bigNumber": False, 
     "negativeNumber":False, 
     "fixedPoint":False, 
