@@ -5,6 +5,13 @@ This is a guide to setting up Cardinal as an orchestrator on Azure.
     * Create a resource group for your cluster under "Resource Groups".
     * Create a cluster under "Kubernetes Services" - the default settings will work.
     * Once the cluster has been created, navigate to the "Virtual Machine Scale Sets" page and you should see a virtual machine scale set has been created for your cluster. Follow the instructions [here](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/qs-configure-portal-windows-vmss#enable-system-assigned-managed-identity-on-an-existing-virtual-machine-scale-set) to give it a Managed Identity. This will grant the cluster nodes permission to access Azure services.
+    * Once a Managed Identity has been enabled for your virtual machine scale set, give it the appropriate permissions:
+        * Go to the details page of your virtual machine scale set again.
+        * Click "Identity" under "Settings" on the side menu and then click the "Azure role assignments" button.
+        * Add 3 roles:
+            * Scope: "Resource Group"; Subscription: {subscription where your cluster is}; Resource group: {the node group resource group (starts with MC)}; Role: "Owner"}
+            * Scope: "Storage"; Subscription: {subscription where your cluster is}; Resource: {your storage account}; Role: "Storage Queue Data Contributor"}
+            * Scope: "Storage"; Subscription: {subscription where your cluster is}; Resource: {your storage account}; Role: "Storage Blob Data Contributor"}
     * Navigate to the "Resource Groups" page again. You should see a new resource group has been created for your cluster nodes as well. The name will have the form `MC_{cluster_resource_group_name}_{cluster_name}_{cluster_location_code}`. Please make note of this resource group name.
 
 2. Docker
