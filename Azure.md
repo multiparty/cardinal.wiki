@@ -53,7 +53,7 @@ This is a guide to setting up Cardinal as an orchestrator on Azure.
     * **NOTE:** Once you have gone through these steps once, you will not have to do them all every time you need to deploy. You can just run `kubectl delete -f cardinal-depl.yaml` to delete your existing deployment and then apply the new one.
 
 
-You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
+You are now set up to run workflows using Cardinal! You can begin by trying to send a `submit` request from [chamberlain](https://github.com/multiparty/chamberlain).
 
 ### Congregation
 If you do not know of a publicly available Congregation Docker image that you would like to use, you are welcome to build, push, and use your own. Please see the repository [catechism](https://github.com/multiparty/catechism) to see what the current configuration of the pushed Congregation images are. There you will see directories labeled by which backend is being used in that particular image. Inside each directory will be a `push_pull.py` script, a bash script, and a Dockerfile that specifies which libraries to clone to the image and then runs the bash script. To make a new congregation image, simply copy the file structure of an existing one, make the changes you would like to make, and then build and push the image in the same way that we built and pushed the cardinal images.
