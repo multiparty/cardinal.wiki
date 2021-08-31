@@ -68,7 +68,7 @@ These steps are adapted from Google's [docs](https://cloud.google.com/kubernetes
         * When the Load Balancer is ready, the Service details page opens.
         * You can find the external IP address near the bottom of this page. Test that the deployment worked by going to this IP address - you should just see the word "homepage" when you do so.
 
-You are now set up to run workflows using Cardinal! You can follow the instructions at [[Workflows]] to begin.
+You are now set up to run workflows using Cardinal! You can begin by trying to send a `submit` request from [chamberlain](https://github.com/multiparty/chamberlain).
 
 ### Congregation
 If you do not know of a publicly available Congregation Docker image that you would like to use, you are welcome to build, push, and use your own. Please see the repository [catechism](https://github.com/multiparty/catechism) to see what the current configuration of the pushed Congregation images are. There you will see directories labeled by which backend is being used in that particular image. Inside each directory will be a `push_pull.py` script, a bash script, and a Dockerfile that specifies which libraries to clone to the image and then runs the bash script. To make a new congregation image, simply copy the file structure of an existing one, make the changes you would like to make, and then build and push the image in the same way that we built and pushed the cardinal images.
